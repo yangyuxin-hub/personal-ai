@@ -17,6 +17,14 @@ videopool/
 douyin_story_kit/
 data/buffett_douyin_build/
 data/build_buffett_douyin.py
+data/*看板*.html
+
+# 单机本地看板应用源码（不跨设备同步）
+personal_ai/
+tests/
+pyproject.toml
+uv.lock
+.env.example
 
 # 常见缓存与系统文件
 __pycache__/

@@ -7,8 +7,8 @@
 
 - **个人 AI 记忆与规则化 Harness 跨设备同步**（更新于 2026-12-04）
   - **目标**：公司与学校两台电脑、Gemini 与 GPT 两个模型之间，共享同一份个人记忆、近期讨论上下文和调教好的协作规则，体感接近“一直在同一个会话里”。
-  - **当前进展**：已取消公司电脑开机常驻 SSH 反向隧道（改为桌面按需版），并在 `D:\PersonalAI` 初始化 Git 仓库、`harness/rules/` 唯一真源与一键同步脚本 `harness/sync-harness.ps1`；已将公司专属 MCP 网关规则拆到本机不入库的 `AGENTS.local.md`。
-  - **下一步**：在 GitHub 新建私有仓库并绑定 `origin` 推送；回学校电脑后 `git clone` 并运行一次同步脚本完成闭环。
+  - **当前进展**：已完成 GitHub 私有库（`yangyuxin-hub/personal-ai`）建立与双端接入；两台电脑均已绑定 `origin/main` 并启用 `harness/sync-harness.ps1`；本机专属规则（公司 MCP 网关、学校学术/HTML 风格参考）均隔离在 `.local.md` 中；看板源码与大体积 HTML 看板已排除同步，仅同步个人记忆、思考记录与通用规则。
+  - **日常用法**：重要讨论结束或切换设备前说一句“同步一下 PersonalAI”，新会话说“接着上次聊”即可直接接续。
 
 ## 待继续讨论 / 想法池
 
