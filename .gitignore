@@ -1,0 +1,28 @@
+# 本机运行态、数据库与日志
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.log
+.env
+.env.*
+!.env.example
+data/.backup/
+
+# 本机私有规则叠加（含公司内网/本机专属配置，严禁入库）
+*.local.md
+harness/rules/*.local.md
+
+# 大体积媒体、视频工程与临时构建产物
+videopool/
+douyin_story_kit/
+data/buffett_douyin_build/
+data/build_buffett_douyin.py
+
+# 常见缓存与系统文件
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
