@@ -54,6 +54,33 @@ function Merge-AndWriteRule {
     }
 }
 
+function Sync-Skills {
+    $skillsSrc = Join-Path $PSScriptRoot 'skills'
+    if (-not (Test-Path -LiteralPath $skillsSrc)) { return }
+
+    $targets = @(
+        (Join-Path $env:USERPROFILE '.gemini\skills'),
+        (Join-Path $env:USERPROFILE '.codex\skills')
+    )
+
+    $skillDirs = Get-ChildItem -LiteralPath $skillsSrc -Directory -ErrorAction SilentlyContinue
+    foreach ($tRoot in $targets) {
+        if (-not (Test-Path -LiteralPath $tRoot)) {
+            New-Item -ItemType Directory -Force -Path $tRoot | Out-Null
+        }
+        foreach ($sd in $skillDirs) {
+            $dst = Join-Path $tRoot $sd.Name
+            if (Test-Path -LiteralPath $dst) {
+                Remove-Item -LiteralPath $dst -Recurse -Force
+            }
+            Copy-Item -LiteralPath $sd.FullName -Destination $dst -Recurse -Force
+        }
+        if ($skillDirs.Count -gt 0) {
+            Write-Host "[已同步 Skills ($($skillDirs.Count))] $tRoot" -ForegroundColor Green
+        }
+    }
+}
+
 function Apply-Rules {
     Merge-AndWriteRule `
         -BasePath (Join-Path $RulesDir 'GEMINI.md') `
@@ -64,6 +91,8 @@ function Apply-Rules {
         -BasePath (Join-Path $RulesDir 'AGENTS.md') `
         -LocalPath (Join-Path $RulesDir 'AGENTS.local.md') `
         -TargetPath (Join-Path $env:USERPROFILE '.codex\AGENTS.md')
+
+    Sync-Skills
 }
 
 function Has-OriginRemote {

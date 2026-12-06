@@ -19,6 +19,15 @@ douyin_story_kit/
 data/buffett_douyin_build/
 data/build_buffett_douyin.py
 data/*看板*.html
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.mov
+*.mp3
+*.wav
 
 # 单机本地看板应用源码（不跨设备同步）
 personal_ai/

@@ -36,6 +36,6 @@ description: 每日夜间“睡眠记忆巩固”与按需巡检：先拉取 Per
 3. 若当天有重大主线变化，顺手同步更新 `D:\PersonalAI\data\NOW.md` 对应条目日期与结论。
 
 ## 4. 自动脱敏自查与 GitHub 同步
-- 检查 `git -C D:\PersonalAI status -sb`，确认无公司内部业务细节、密钥或大体积媒体文件混入；
-- 运行 `powershell -ExecutionPolicy Bypass -File D:\PersonalAI\harness\sync-harness.ps1 -Action sync -Message "chore(pulse): daily high-signal consolidation & dashboard"` 推送至 `origin/main`；
+- 检查 `git -C D:\PersonalAI status -sb`，确认仅含纯文本记忆/规则/Skill，绝无公司内部业务细节、密钥或大体积媒体文件混入（自媒体草稿与配图统一归属 `D:\MediaStudio`，不入 `PersonalAI`）；
+- 运行 `powershell -ExecutionPolicy Bypass -File D:\PersonalAI\harness\sync-harness.ps1 -Action sync -Message "chore(pulse): daily high-signal consolidation & dashboard"` 推送至 `origin/main`（同时自动同步 `harness/rules/` 与 `harness/skills/` 至本机双端）；
 - 向用户输出 **5 行以内** 的极简日报摘要，并附 [DASHBOARD.md](file:///D:/PersonalAI/data/DASHBOARD.md) 链接。
