@@ -38,4 +38,8 @@ description: 每日夜间“睡眠记忆巩固”与按需巡检：先拉取 Per
 ## 4. 自动脱敏自查与 GitHub 同步
 - 检查 `git -C D:\PersonalAI status -sb`，确认仅含纯文本记忆/规则/Skill，绝无公司内部业务细节、密钥或大体积媒体文件混入（自媒体草稿与配图统一归属 `D:\MediaStudio`，不入 `PersonalAI`）；
 - 运行 `powershell -ExecutionPolicy Bypass -File D:\PersonalAI\harness\sync-harness.ps1 -Action sync -Message "chore(pulse): daily high-signal consolidation & dashboard"` 推送至 `origin/main`（同时自动同步 `harness/rules/` 与 `harness/skills/` 至本机双端）；
-- 向用户输出 **5 行以内** 的极简日报摘要，并附 [DASHBOARD.md](file:///D:/PersonalAI/data/DASHBOARD.md) 链接。
+- 最后必须向用户输出一份结构化的 **「每日复盘总结」**（高信噪比，拒绝流水账），固定包含 4 块：
+  1. **📌 最近在做的核心主线**（2~4 条，每条 1 句话现状 + 原生链接）
+  2. **🎯 今日关键判断与里程碑**（1~3 条真正有长期价值的结论/产物，无重大变化则写“常规推进”）
+  3. **➡️ 接下来最值得聚焦的 1~2 件事**
+  4. **📤 本次 Git 同步确认**（Commit ID + 推送的文件清单，附 [DASHBOARD.md](file:///D:/PersonalAI/data/DASHBOARD.md) 链接）
