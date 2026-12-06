@@ -1,39 +1,41 @@
 ---
 name: project-pulse
-description: 每日/按需闭环巡检：先拉取 PersonalAI 远端最新改动，再自动扫描本机与已链接机器（如 BC-yangyuxin）的 T3 Code 活跃会话及核心工作区变动，按并行项目组更新带跳转链接的折叠总览（D:\PersonalAI\data\DASHBOARD.md），自查脱敏后自动同步推送到 GitHub。
+description: 每日夜间“睡眠记忆巩固”与按需巡检：先拉取 PersonalAI 远端更新，再扫描双机活跃会话与核心工作区，只提炼真正有价值的目标校准、关键判断与里程碑产物（过滤琐碎流水账），更新 DASHBOARD.md 与月度高信号复盘日志，自查脱敏后自动同步推送到 GitHub。
 ---
 
-# project-pulse｜双机并行项目组自动总览与每日同步
+# project-pulse｜双机并行总览与高信号记忆巩固
 
-当你被要求“整理并行项目总览 / 生成今日项目雷达 / 刷新 DASHBOARD”或由每日定时任务触发时，严格按以下 4 步闭环执行：
+当你被要求“刷新项目总览 / 提炼今日价值 / 跑一下 project-pulse”或由每日 `21:30` 定时任务触发时，严格按以下 SOP 执行。
+
+> **主目录锁定纪律**：即使当前会话运行在临时 Git Worktree 中，所有文件读写与同步命令**一律使用 `D:\PersonalAI` 绝对路径**，严禁把结果遗留在临时 worktree 副本中。
 
 ## 0. 先拉取远端最新状态（防双机漂移）
-- 在 `D:\PersonalAI` 执行 `git pull --rebase`（若本地有未提交改动或遇到冲突，记录差异并提示用户，禁止强行覆盖）。
+- 在 `D:\PersonalAI` 执行 `git pull --rebase`；若遇冲突则停止并展示差异由用户确认，禁止强行覆盖。
 
-## 1. 自动采集（无需用户手动输入）
-1. 调用 `t3_environment_links` 获取当前在线的已链接机器（例如 `BC-yangyuxin`）。
-2. 调用 `t3_thread_list(allProjects: true, includeSubagents: false, settled: false, limit: 50)` 分别拉取**本机**与**已链接在线机器**的活跃会话（拿到标题、`link`、`updatedAt`、`pinned`、`projectId`）。
-3. 检查本地核心工作区的近期状态：
-   - `D:\PersonalAI\data\NOW.md`
-   - `D:\MediaStudio\02_作品\*\publish.json`
-   - `D:\MediaStudio-App`（若存在，检查最近修改/git status）
-   - `D:\点云工作区\论文`（最近 7 天修改文件）
+## 1. 自动采集高信号源
+1. 调用 `t3_environment_links` 获取在线已链接机器（如 `BC-yangyuxin`）。
+2. 调用 `t3_thread_list(allProjects: true, includeSubagents: false, settled: false, limit: 50)` 拉取本机与在线机器的活跃会话。
+3. **只深度读取当天有实质更新的核心主线会话**（用 `t3_thread_read` 读最近几轮核心结论），并快速扫一眼 `D:\MediaStudio`、`D:\MediaStudio-App`、`D:\点云工作区` 今天的里程碑级改动与未提交代码仓状态（不做代码仓自动 push，仅提醒）。
 
-## 2. 按并行项目组聚类（默认折叠，不全部展开）
-将所有活跃会话与工作区进展自动归入以下 4 个项目组（空组可省略）：
-- **🎓 博士论文与作图**
-- **🔧 焊前与点云工程**
-- **✍️ 社媒创作与开源产品**
-- **🧠 个人 AI 与效率基础设施**
+## 2. 高信噪比提炼原则（严禁流水账）
+只提炼以下 **3 类真正有长期复利的内容**：
+1. **🎯 目标与方向校准**：今天确立、修正或推翻了什么核心目标/产品定位/论文路线（若推翻旧判断，标明替代了哪天）。
+2. **🧠 关键判断与原则**：真正影响未来决策的取舍、方法论、踩坑红线与模型/工具协作认知。
+3. **📦 里程碑产物与未完焦点**：真正落地的可复用成果（文档/仓库/版本/实验结论）及下一步最核心的 1~3 个焦点。
 
-## 3. 输出规范（写入 `D:\PersonalAI\data\DASHBOARD.md`）
-- 顶部写清楚生成时间、扫描机器列表与总活跃线程数。
-- 每个项目组使用 HTML `<details>` 折叠块（仅最核心的置顶主线可默认 `open`，其余默认折叠）：
-  - 每条只写 **1 行**：`状态图标 | 原样 t3-thread:// link | 所在机器 | 最近更新 | 一句话要点`
-  - 关联本地目录/核心文档附 `file:///` 可点击链接。
-- **14 天停滞预警**：凡超过 14 天未更新的活跃项或 `NOW.md` 事项，单独列出在底部 `⚠️ 超过 14 天未动（建议核实或归档）` 区块。
+**严格过滤以下噪音（绝不写入记忆）**：
+- 琐碎的排错过程、临时命令、环境变量折腾、普通 UI 微调、一次性生活/杂项咨询。
+- 若当天无重大判断或里程碑，宁可只记一行“常规推进，无重大方向变更”，绝不凑字数。
 
-## 4. 自动脱敏检查与 GitHub 同步
-- 检查 `git status`，确认无公司敏感信息、密钥或大体积媒体文件混入；
-- 运行 `powershell -ExecutionPolicy Bypass -File D:\PersonalAI\harness\sync-harness.ps1 -Action sync -Message "chore(pulse): daily project dashboard & sync"` 推送到 `origin/main`；
-- 最后只向用户汇报 3~5 行极简摘要，并附上 [DASHBOARD.md](file:///D:/PersonalAI/data/DASHBOARD.md) 链接。
+## 3. 双份落盘（均写入 `D:\PersonalAI` 主目录）
+1. **更新折叠总览** `D:\PersonalAI\data\DASHBOARD.md`：
+   - 按 4 个并行项目组（🎓 博士论文与作图 / 🔧 焊前与点云工程 / ✍️ 社媒创作与开源产品 / 🧠 个人 AI 与效率基础设施）用 `<details>` 折叠展示，每条仅 1 行 + 原生 `t3-thread://` / `file:///` 跳转链接；
+   - 底部单列超过 **14 天** 未更新的停滞项预警 + 各业务代码仓未提交提醒。
+2. **追加高信号复盘** `D:\PersonalAI\data\日志\YYYY-MM.md`（按日期倒序或追加当日小节，同一天重复运行则覆盖当日小节不重复堆砌）：
+   - 仅保留 `🎯 目标校准`、`🧠 关键判断`、`📦 里程碑产物` 三块，全文控制在 10 行以内。
+3. 若当天有重大主线变化，顺手同步更新 `D:\PersonalAI\data\NOW.md` 对应条目日期与结论。
+
+## 4. 自动脱敏自查与 GitHub 同步
+- 检查 `git -C D:\PersonalAI status -sb`，确认无公司内部业务细节、密钥或大体积媒体文件混入；
+- 运行 `powershell -ExecutionPolicy Bypass -File D:\PersonalAI\harness\sync-harness.ps1 -Action sync -Message "chore(pulse): daily high-signal consolidation & dashboard"` 推送至 `origin/main`；
+- 向用户输出 **5 行以内** 的极简日报摘要，并附 [DASHBOARD.md](file:///D:/PersonalAI/data/DASHBOARD.md) 链接。
