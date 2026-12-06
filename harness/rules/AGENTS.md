@@ -17,10 +17,16 @@
 
 遇到值得长期保留的用户偏好、决定、可复用经验，或用户明确要求记录时，按本机 `D:\PersonalAI\AGENTS.md` 与 `D:\PersonalAI\README.md` 的规则更新对应主题记录，供 GPT 和 Gemini 共读。讨论模型路由时先查 `D:\PersonalAI\data\t3_collab_log.md`。委派前按用户要求确认本次分工、模型与思考强度。
 
-跨设备或新会话中，当用户提到“接着上次聊 / 之前想做的事 / 我关于 xxx 的想法”或要求同步记忆时，优先读取 `D:\PersonalAI\data\NOW.md`（近期活跃事项与未完讨论）及对应专题文档直接接续；阶段性讨论结束时及时更新 `NOW.md` 并按需运行 `D:\PersonalAI\harness\sync-harness.ps1 -Action sync` 同步。
+跨设备或新会话中，当用户提到“接着上次聊 / 之前想做的事 / 我关于 xxx 的想法”或要求同步记忆时，优先读取 `D:\PersonalAI\data\NOW.md`（近期活跃事项与未完讨论）及对应专题文档直接接续。**主动归档与自动同步**：当讨论形成明确的产品/任务定位、重要方向决策或可复用经验时，AI 应**主动问询用户是否写入文档并归档至个人记忆**（不等用户主动提起）；一旦更新了 `D:\PersonalAI` 中的重要规则、Skill 或个人记忆，经自查无公司敏感信息、密钥与大文件后，**默认直接自动运行 `D:\PersonalAI\harness\sync-harness.ps1 -Action sync` 完成本机分发并推送 GitHub**（若遇 rebase 冲突则停下展示差异由用户确认）。
+
+**T3 Code 会话治理（防碎片爆炸）**：遵循“一主题一主线程”原则，**每个新会话首轮回复时（或发现当前会话标题缺少前缀时），主动调用 `t3_thread_update(action:'rename')` 按任务类型自动补齐彩色 Emoji 前缀（🎓 论文 / 🎨 作图 / 🔧 工程 / 🧊 点云 / ✍️ 新媒体 / 🤖 AI协作 / 🧠 思考 / 📊 分析）与简洁标题**，长期主线会话同步置顶（`pin`）；支线任务优先在主线程内派子任务收口，长上下文使用 `/compact` 压缩而非频繁新开散会话；当用户要求“整理 T3 会话”时，按主题扫描聚类，先给合并/重命名/归档清单经确认后批量执行。
 
 已确定使用 Gemini Neon 时，常规任务直接用 medium，复杂任务用 high，按任务复杂度选档即可，无需单独确认档位。用户指定档位时以本次要求为准。
 
 重要且跨项目适用的工作规则以 `D:\PersonalAI\harness\rules\` 为唯一真源维护（GPT 和 Gemini 都适用的条款同步更新两端），修改后运行 `D:\PersonalAI\harness\sync-harness.ps1 -Action apply` 分发到本机用户目录；本机/公司专属条款仅放不入库的 `*.local.md`。单个项目的约定写入该项目，规则依据、使用体感和案例归档到 Personal AI 对应主题。
 
 按任务阶段、用户的实际使用体感和调用成本选择模型。论文选题需要发散时优先用 Gemini Neon 提出方向，由 GPT 检索文献、审核并收敛。检索优先考虑近几年发表、期刊分区为一区且与问题直接相关的论文。
+
+**所有浏览器打开均默认使用 ego-lite（`ego-browser`）**：凡涉及打开网页、本地页面预览、查看抖音/小红书/公众号或任意后台操作，一律默认优先通过终端调用本机 `ego-browser` CLI 在 ego-lite 浏览器中打开并操作，替代 T3 内置 `preview_*`（仅在 `ego-browser` 不可用或用户明确要求内置预览时再回退）。
+
+**浏览器操作默认使用 ego-lite（`ego-browser`）**：涉及需要操作网页、填写表单、后台配置、登录态复用的浏览器任务时，优先通过终端运行 `ego-browser skill` 并使用 `ego-browser` CLI 操作本机保留登录态的 ego-lite 浏览器，替代 T3 内置 `preview_*` 浏览器（仅在 `ego-browser` 不可用或用户明确要求时再回退）。

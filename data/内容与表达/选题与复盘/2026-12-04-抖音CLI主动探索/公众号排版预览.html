@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>公众号手机排版预览 · 抖音双 CLI 实测上下篇</title>
+<style>
+  body { margin:0; background:#eef1f5; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:#1f2937; }
+  .topbar { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid #e5e7eb; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; }
+  .tab { padding:8px 16px; border-radius:999px; border:1px solid #d1d5db; background:#fff; cursor:pointer; font-size:14px; font-weight:600; color:#374151; }
+  .tab.active { background:#07c160; border-color:#07c160; color:#fff; }
+  .actions { display:flex; gap:8px; align-items:center; }
+  .btn { padding:8px 14px; border-radius:8px; border:none; background:#111827; color:#fff; cursor:pointer; font-size:13px; font-weight:600; }
+  .btn:hover { opacity:0.9; }
+  .wrap { display:flex; justify-content:center; padding:28px 16px 60px; }
+  .phone { width:414px; max-width:100%; background:#fff; border-radius:24px; box-shadow:0 16px 40px rgba(0,0,0,0.1); padding:28px 22px 44px; box-sizing:border-box; }
+  .meta { font-size:12px; color:#9ca3af; margin-bottom:18px; display:flex; justify-content:space-between; }
+  .article { display:none; }
+  .article.active { display:block; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; padding:10px 18px; border-radius:999px; font-size:13px; display:none; z-index:50; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="tabs">
+      <button class="tab active" id="btn1" onclick="switchTab(1)">上篇：抖音开放 CLI 主动探索</button>
+      <button class="tab" id="btn2" onclick="switchTab(2)">下篇：兴趣卡 CLI 互动创作</button>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="copyRich()">一键复制富文本（粘贴到公众号后台）</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="phone">
+      <div class="meta"><span>微信公众号手机阅读预览（414px）</span><span>2026-12-04</span></div>
+      <div id="art1" class="article active"><h1 style="font-size:22px;font-weight:800;color:#111827;line-height:1.4;margin:8px 0 18px;">抖音上线官方 CLI：当 AI 替我主动刷抖音，推荐算法突然不香了</h1>
+<blockquote style="margin:16px 0;padding:12px 16px;background:#f8fafc;border-left:4px solid #07c160;color:#475569;font-size:14px;line-height:1.75;border-radius:0 8px 8px 0;"><strong style="color:#111827;font-weight:700;">主标题</strong>：抖音上线官方 CLI：当 AI 替我主动刷抖音，推荐算法突然不香了<br/><strong style="color:#111827;font-weight:700;">备选标题</strong>：<br/>1. 用刚上线的抖音 CLI 体检了我的 1 万个关注，我才看清“主动探索”和“被动推荐”的差距<br/>2. 比“千人千面”更高级的个性化，是让 AI 按你的标准去主动刷抖音<br/><strong style="color:#111827;font-weight:700;">系列定位</strong>：《实测抖音官方 CLI》上篇（信息输入侧：主动探索 vs 算法投喂）</blockquote>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">今天刷到一条消息：抖音悄悄上线了官方 CLI（<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">douyin-open-cli</code>），还直接配齐了标准的 <code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">SKILL.md</code>，外加一套可以做信息流可交互轻应用的「兴趣卡 CLI」。</p>
+<figure style="margin:18px 0;text-align:center;"><img src="./配图/01-抖音开放平台CLI官方公告.png" alt="抖音开放平台CLI官方公告" style="max-width:100%;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.08);border:1px solid #e5e7eb;"/><figcaption style="margin-top:8px;font-size:12px;color:#6b7280;">抖音开放平台CLI官方公告</figcaption></figure>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><strong style="color:#111827;font-weight:700;">先用大白话解释一下，什么是「抖音官方 CLI」？</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">平时我们刷抖音，都是手指在手机 App 屏幕上点来点去；而 <strong style="color:#111827;font-weight:700;">CLI（命令行工具）</strong>，你可以把它理解成抖音官方专门给 <strong style="color:#111827;font-weight:700;">AI 助手</strong> 开的一条“直连通道”。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">以前 AI 只能跟你干聊，碰不到你的抖音；现在装上官方 CLI、用抖音扫码授权一次，你只需要在电脑上用大白话给 AI 派活（比如“帮我体检一下关注列表”“搜一下最近 7 天起量的干货号”），AI 就能自己调抖音官方接口把数据拉回来整理，甚至帮你投稿、回评论、做互动卡片——<strong style="color:#111827;font-weight:700;">全程不用你写一行代码</strong>。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">这次抖音官方一共开放了三块能力：<strong style="color:#111827;font-weight:700;">抖音开放 CLI</strong>（查数据、主动搜索、投稿与评论互动）、<strong style="color:#111827;font-weight:700;">AI 分身 CLI</strong>（把自建 Agent 挂进抖音私聊和评论区），以及<strong style="color:#111827;font-weight:700;">兴趣卡 CLI</strong>（做插进信息流的可玩互动轻应用）。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">很多人的第一反应可能是：“又一个极客玩具？”</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">但我把它装到电脑上，拿自己的主力抖音号实测了一下午之后，突然意识到一件很颠覆的事：</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><strong style="color:#111827;font-weight:700;">过去十年，我们在手机上刷内容，本质上是在接受黑盒算法的“被动投喂”；而平台开放官方 CLI 之后，第一次让普通人可以用 AI 按自己的理性标准，去做“主动式信息探索”。</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">这两种体验的差距，比我想象中大得多。下面是我一下午真机实测的完整过程、踩过的真坑，以及我最终沉淀出来的一套可复用方法。</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<h2 style="font-size:17px;font-weight:700;color:#111827;margin:28px 0 14px;padding-left:10px;border-left:4px solid #07c160;line-height:1.4;">一、先给自己的注意力做一次体检：我竟然关注了 10,043 个人</h2>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">装好官方 CLI、扫码授权后，我做的第一件事不是搜别人，而是让 AI 把我自己的关注列表全量拉出来看一眼。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">结果出来的那一刻，我自己都愣住了：我的账号关注总数竟然已经到了 <strong style="color:#111827;font-weight:700;">10,043 人</strong>，快顶到平台 1 万的上限。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">平时刷手机完全没感觉，只觉得关注页越来越乱、想找点正经内容翻半天翻不到。于是我顺手让 AI 把关注列表和我的<strong style="color:#111827;font-weight:700;">直播观看历史、近期点赞记录、视频观看历史</strong>做了个交叉比对。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">数据很扎心：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;">拉出来的 9,994 个去重有效关注里，<strong style="color:#111827;font-weight:700;">84.2%（8,417 人）</strong> 是关注超过半年零互动、无简介、或者当初刷到顺手点完就再也没看过一眼的日常号；</li>
+<li style="margin:6px 0;">真正近期看过直播的只有 <strong style="color:#111827;font-weight:700;">110 人（1.1%）</strong>，近期有真实点赞或观看互动的只有 <strong style="color:#111827;font-weight:700;">74 人（0.7%）</strong>；</li>
+<li style="margin:6px 0;">剩下和 AI、科技、金融、职场相关的账号加起来，占比也不到一成。</li>
+</ul>
+<div style="margin:16px 0;padding:12px 14px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:8px;color:#92400e;font-size:13px;">📷 [配图建议 1：离线关注分类审核看板截图，展示 84.2% 沉睡关注占比]</div>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">这就是被动推荐机制最真实的一面：<strong style="color:#111827;font-weight:700;">推荐算法极擅长捕捉你停顿 3 秒的多巴胺冲动，但它从来不关心你理性上到底想长期吸收什么信息。</strong> 日积月累下来，你的注意力池子就被无数个“当时的顺手一点”彻底稀释了。</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<h2 style="font-size:17px;font-weight:700;color:#111827;margin:28px 0 14px;padding-left:10px;border-left:4px solid #07c160;line-height:1.4;">二、被动投喂 vs AI 主动探索：两次极有反差感的实测</h2>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">体检完关注列表后，我开始试着用官方 CLI 的搜索能力，让 AI 帮我主动找两类内容。这一步让我彻底体会到了什么叫<strong style="color:#111827;font-weight:700;">“比千人千面更高级的个性化”</strong>。</p>
+<h3 style="font-size:15px;font-weight:700;color:#1f2937;margin:20px 0 10px;">实测 1：找 AI 漫剧，一键滤掉“无脑爽文”</h3>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">最近大家都在聊 AI 漫剧爆发。如果直接按平台默认热度去搜“AI 漫剧”，跳出来的榜单几乎清一色是系统流、重生二周目、追夫火葬场这类套路爽剧。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">但我对 AI 说了一句很直白的话：<strong style="color:#111827;font-weight:700;">“我不想看无脑爽文，帮我找情感共鸣、现实题材、有后劲的 AI 短片或漫剧。”</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">几秒钟后，AI 给我端出了一份完全不同维度的片单：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">《反正也没时间活》</strong>（1,860 万赞，3 分钟）：聊的是当代人的“时间贫困”——属于自己的时间，不该成为一种奢侈品；</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">《全家福》</strong>（547 万赞，3 分钟）：父母从来不是突然变老的，是我们缺席了他们慢慢变老的那些年；</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">《拾光故事馆》</strong>（多条 300 万～800 万赞）：稳定做有质感的中篇情感与人性故事；</li>
+<li style="margin:6px 0;">还有一批近一周刚起量、由真实人间善意或隔辈亲情改编的治愈短片。</li>
+</ul>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">同样是抖音，同样是 AI 生成内容：<strong style="color:#111827;font-weight:700;">被动刷的时候，你以为满屏都是套路爽文；当你用自然语言把自己的审美标准抛给 AI 去主动检索，好内容其实一直都在，只是以前你没法跳过算法直接够到它。</strong></p>
+<h3 style="font-size:15px;font-weight:700;color:#1f2937;margin:20px 0 10px;">实测 2：找行业对标，从“看历史存量”切换到“看最新动量”</h3>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">接着我想找一批 AI Skill、多 Agent 工作流和 FDE（前线部署工程师）方向的抖音对标账号，用来跟踪大家最近真正在关心什么话题。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">第一轮我让 AI 按“近半年最多点赞”搜了几个词，每个词取前 8 名。结果一出来我就发现不对劲——<strong style="color:#111827;font-weight:700;">为什么连数字生命卡兹克这样在 AI 圈极活跃的博主都没搜到？</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">一查原因，恍然大悟：</p>
+<ol style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;">按半年最高赞排前 8 名，门槛直接飙到了 <strong style="color:#111827;font-weight:700;">5 万～50 万赞</strong>，把大量 1 万～3 万赞、干货密度极高的腰部垂直号全截掉了；</li>
+<li style="margin:6px 0;">半年总赞数反映的是<strong style="color:#111827;font-weight:700;">历史存量（过去吃过的红利）</strong>，而对于观察当下趋势的人来说，真正有价值的是<strong style="color:#111827;font-weight:700;">最新增长动量</strong>。</li>
+</ol>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">于是我把筛选逻辑改成了两条线并行：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">看动量</strong>：把时间窗收窄到<strong style="color:#111827;font-weight:700;">最近 7 天</strong>，再反查作者当前粉丝数，直接算一个 <strong style="color:#111827;font-weight:700;">赞粉比（近 7 天单条赞 ÷ 粉丝数）</strong>，专门捞正在吃当下流量红利的低粉黑马；</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">看存量</strong>：用近半年相关性排序去捞稳定的垂类腰部号。</li>
+</ul>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">这一改，结果瞬间就对了——一下子挖出好几个这两天刚起势的同频新号：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;">有不到 2,000 粉的法学生博主，昨天刚发了一条《别再背提示词公式了，如何向 AI 提问》，单条直接破 4,100 赞（<strong style="color:#111827;font-weight:700;">赞粉比 2.13</strong>）；</li>
+<li style="margin:6px 0;">有 4,000 粉的新号发《去除文章 AI 味》，单条 1.2 万赞（<strong style="color:#111827;font-weight:700;">赞粉比 2.90</strong>）；</li>
+<li style="margin:6px 0;">还有聊“多模型怎么协同调度”、聊“FDE 在中国怎么避免沦为白嫖外包”的一手实战内容。</li>
+</ul>
+<div style="margin:16px 0;padding:12px 14px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:8px;color:#92400e;font-size:13px;">📷 [配图建议 2：对标黑马扫描结果表截图，突出赞粉比 2.13 / 2.90]</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<h2 style="font-size:17px;font-weight:700;color:#111827;margin:28px 0 14px;padding-left:10px;border-left:4px solid #07c160;line-height:1.4;">三、把一次探索固化成 Skill：顺便说说我踩到的真实边界</h2>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">做到这里，我顺手把这套对标筛选流程封装成了一个可复用的 Skill（<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">douyin-benchmark-finder</code>），并且拆成了两层：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">专属配置层</strong>：放我自己的关键词、轻制作偏好，以及每次踩坑沉淀下来的<strong style="color:#111827;font-weight:700;">已否决清单（Pass List）</strong>（比如自动过滤“领 16 万个 Skill 资料包”这类资源引流号）；</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">通用行业模板</strong>：把个人词和私有配置剥离干净，只要实战中验证出一条跨行业都成立的规律，就反哺进通用模板，换到电商、金融、本地生活等任何行业都能直接跑。</li>
+</ul>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">但我也必须把<strong style="color:#111827;font-weight:700;">实测中发现的真实边界</strong>摊开讲清楚，不吹牛：</p>
+<ol style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">关注与收藏目前只读，不能帮你自动批量清理</strong>：官方 CLI 开放了查询关注、收藏、点赞、观看和直播历史，但<strong style="color:#111827;font-weight:700;">没有开放取消关注、修改手机系统分组、取消收藏的写入接口</strong>，收藏夹拉出来也是单一时间总流，不带子收藏夹名。</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">不能直接拉别人视频的评论区</strong>：实测 <code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">comment list</code> 只支持查自己授权账号作品的评论，想看别人爆款评论区的真实观众反馈，依然要挑出 Top 2～3 条去 App 抽检。</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">按昵称反查粉丝数会撞重名</strong>：第一轮实跑时，脚本差点把一个 300 粉的婚纱摄影号当成了发 AI 短剧的同名博主，算出了离谱的赞粉比。后来在 V2 脚本里加了一步<strong style="color:#111827;font-weight:700;">头像指纹比对校验</strong>，头像对不上就标“重名待核实”，绝不拿错数据算指标。</li>
+</ol>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><strong style="color:#111827;font-weight:700;">真正可用的自动化，从来不是幻想 AI 一步包打天下，而是把确定性的脏活（抓数、去重、算指标、防重名校验）交给脚本，把判断边界和真实取舍留给人。</strong></p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<h2 style="font-size:17px;font-weight:700;color:#111827;margin:28px 0 14px;padding-left:10px;border-left:4px solid #07c160;line-height:1.4;">四、尾声与下篇预告</h2>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">大厂开始主动放出带 <code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">SKILL.md</code> 的官方 CLI，本质上释放了一个清晰信号：<strong style="color:#111827;font-weight:700;">超级 App 正在把 AI Agent 当作一等公民入口。</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">当调取平台数据、筛选内容的门槛都被打到一句自然语言时，真正拉开人与人差距的，反而是最朴素的能力——<strong style="color:#111827;font-weight:700;">你能不能先想清楚自己到底要什么、不要什么，把模糊的直觉定义成清晰的筛选标准。</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">以前我总觉得抖音上全是消耗注意力的碎片；换一种方式，当我把标准说清楚、让 AI 替我主动探索时，同一个平台瞬间变成了一座极高质量的信息矿山。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">不过，“让 AI 替我刷抖音”只是今天的前半场。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><strong style="color:#111827;font-weight:700;">下篇预告</strong>：测完信息输入侧之后，晚上我又手痒试了抖音刚上线的另一套工具——<strong style="color:#111827;font-weight:700;">「兴趣卡 CLI」</strong>，从 0 到 1 做了一个可以发到抖音个人主页直接玩的<strong style="color:#111827;font-weight:700;">第一人称互动人生游戏</strong>。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">结果非常出乎意料：<strong style="color:#111827;font-weight:700;">AI 15 分钟就做出了一张精美得像画册一样的成品，我却扫码玩了 30 秒就嫌它无聊。</strong> 下一篇，我把我们如何叫停开发、推倒重写剧本、打破“手机点手指成本太低”的纸上谈兵效应，并沉淀出一套通用互动叙事 Skill 的全过程完整摊开讲。</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><em style="color:#4b5563;">你平时刷抖音或做信息调研时，最烦推荐算法给你推什么？或者有没有哪个具体行业/场景，你也想试试用这套「主动筛选 Skill」帮你扫一轮近期黑马？欢迎在评论区聊聊。</em></p></div>
+      <div id="art2" class="article"><h1 style="font-size:22px;font-weight:800;color:#111827;line-height:1.4;margin:8px 0 18px;">用抖音刚上的兴趣卡 CLI，我做了个“打破纸上谈兵”的互动人生游戏发上主页</h1>
+<blockquote style="margin:16px 0;padding:12px 16px;background:#f8fafc;border-left:4px solid #07c160;color:#475569;font-size:14px;line-height:1.75;border-radius:0 8px 8px 0;"><strong style="color:#111827;font-weight:700;">主标题</strong>：用抖音刚上的兴趣卡 CLI，我做了个“打破纸上谈兵”的互动人生游戏发上主页<br/><strong style="color:#111827;font-weight:700;">备选标题</strong>：<br/>1. AI 15 分钟就做出了精美互动游戏，为什么我玩了 30 秒就推倒重来？<br/>2. 实测抖音兴趣卡 CLI：从“一眼标准答案”到“直击灵魂”，我把这套互动叙事做成了 Skill<br/><strong style="color:#111827;font-weight:700;">系列定位</strong>：《实测抖音官方 CLI》下篇（内容创造侧：从 0 到 1 做出可玩个人页作品 + 沉淀方法论 Skill）</blockquote>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">上一篇聊完用抖音官方 CLI 让 AI 替我“主动刷抖音”之后，晚上我又顺手试了抖音同步放出来的另一套新工具——<strong style="color:#111827;font-weight:700;">兴趣卡 CLI（<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">@open-dy/interest-card-cli</code>）</strong>。</p>
+<figure style="margin:18px 0;text-align:center;"><img src="./配图/02-抖音兴趣卡产品官方介绍.png" alt="抖音兴趣卡产品官方介绍" style="max-width:100%;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.08);border:1px solid #e5e7eb;"/><figcaption style="margin-top:8px;font-size:12px;color:#6b7280;">抖音兴趣卡产品官方介绍</figcaption></figure>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">它能做什么？简单说，就是让本地 AI Agent 用命令行直接开发一个<strong style="color:#111827;font-weight:700;">插进抖音信息流、甚至可以直接上架到你个人主页的互动轻应用</strong>——别人在抖音刷到它，不用跳出 App，直接在卡片上就能点选互动，点开按钮还能进入完整交互落地页。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">我选了一个自己很想做的题材：<strong style="color:#111827;font-weight:700;">《奥马哈少年人生行》</strong>——不碰任何股票、投资、理财，纯粹做一部 <strong style="color:#111827;font-weight:700;">1936—1959 年代人物成长与人生抉择的复古传记互动剧</strong>，带人重走一遍那个年代，寓教于乐。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">但整个晚上做下来，最颠覆我认知的不是技术有多酷，而是这件事：</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><strong style="color:#111827;font-weight:700;">AI 只花了 15 分钟，就给我端出了一张油画插画、专属纯器乐 BGM、复古排版俱全的成品，真机扫码一看确实很精美——可我自己试玩了 30 秒，就皱起眉头关掉了。</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><strong style="color:#111827;font-weight:700;">好看，但根本不好玩。</strong></p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<h2 style="font-size:17px;font-weight:700;color:#111827;margin:28px 0 14px;padding-left:10px;border-left:4px solid #07c160;line-height:1.4;">一、为什么 AI 做的第一版“精美却不好玩”？</h2>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">我拿着手机复盘了一下，很快找到了那种“食之无味”的根源：</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">V1 版里，每一个选项都写得太“正确”了——</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;">A 选项一看就是“贪图安逸的懒人答案”；</li>
+<li style="margin:6px 0;">B 选项一看就是“积极励志的好学生标准答案”；</li>
+<li style="margin:6px 0;">选完立刻弹出一段语重心长的大道理金句。</li>
+</ul>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">这根本不是“重走一遍人生”，这是在做<strong style="color:#111827;font-weight:700;">披着复古油画外衣的道德选择题</strong>。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">真正让人上头、玩完有后劲的互动故事，靠的绝不是“考你知不知道标准答案”，而是三种真实体感：</p>
+<ol style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">真实的时代困境</strong>：每个选项在当下都有极强的现实诱惑和正当理由，让你真的会犹豫；</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">“灵光一现，原来还可以这样！”</strong>：在常规二选一之外，藏着跳出框架的巧思解法；</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">“前期看不出对错，走到后面才恍然大悟”</strong>：选完当下甚至看起来很吃亏、很狼狈，直到五年、十年后的风暴来临，前面埋下的伏笔才突然引爆。</li>
+</ol>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">于是我直接叫停了 AI：<strong style="color:#111827;font-weight:700;">先不要开发，把代码停住，我们先像编剧一样把剧本打磨透。</strong></p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<h2 style="font-size:17px;font-weight:700;color:#111827;margin:28px 0 14px;padding-left:10px;border-left:4px solid #07c160;line-height:1.4;">二、把人“吸进去”：四轮剧本打磨里最关键的几次跃迁</h2>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">一旦停下写代码、专心磨内容，整张作品的灵魂一下子就活了。这一晚的剧本迭代，我们连续捅破了四层窗户纸：</p>
+<h3 style="font-size:15px;font-weight:700;color:#1f2937;margin:20px 0 10px;">1. 从第二人称“你”，彻底改成第一人称“我” + 出身与生活细节</h3>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">最初的剧本写的是“6 岁的你帮邻居跑腿”，读起来总有一层旁白抽离感。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">改成<strong style="color:#111827;font-weight:700;">第一人称「我」</strong>，再把<strong style="color:#111827;font-weight:700;">出身家庭背景与生活细节</strong>铺足之后，代入感瞬间翻倍：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;">开局不再匆匆抛选项，而是用三拍电影字幕式铺垫把人拉进 1930 年代：奥马哈带着旧木廊的房子、祖父挂着铜铃的老杂货店、父亲每晚挂在门廊衣架上的礼帽、深夜门缝里听见的账单叹气、母亲擦碗碟时紧绷的厨房空气，以及我心里发慌时把镍币按年份排在床头柜上的童年执念。</li>
+<li style="margin:6px 0;">每一幕也先交代真实感官（39℃ 柏油路的焦油味、零下 12℃ 铁铲刮过冰面的嘎吱声、1945 年车库里的机油与松香味、1959 年家宴上银色餐刀停在白瓷盘边缘的清脆一声），再自然浮现“我该怎么办？”。</li>
+</ul>
+<div style="margin:16px 0;padding:12px 14px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:8px;color:#92400e;font-size:13px;">📷 [配图建议 1：落地页序幕首屏与 1945 理发店 / 1956 雪夜书房两张复古油画]</div>
+<h3 style="font-size:15px;font-weight:700;color:#1f2937;margin:20px 0 10px;">2. 埋进一个贯穿一生的发小“汤姆”，让人为具体的人破防</h3>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">人不会因为抽象的“长期主义”心痛，但会因为<strong style="color:#111827;font-weight:700;">两个起点一模一样的少年，因为几次微小选择活成两种人生</strong>而唏嘘。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">我们在六幕里埋进了一个贯穿一生的发小汤姆：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;">11 岁暴雪夜，你们冻僵着在爷爷杂货店铲雪 10 小时，一起分那 90 美分；</li>
+<li style="margin:6px 0;">15 岁熬三晚修好一台 25 美元旧弹珠机，汤姆想立刻 50 美元卖给旧货商买二手车带喜欢的女孩兜风，而你却想把机器白放进理发店和老板五五分账；</li>
+<li style="margin:6px 0;">26 岁在大都市站台，混得风生水起的汤姆拍着你肩膀劝你：“别把自己埋在玉米地里”；</li>
+<li style="margin:6px 0;">十年后风暴砸下来，如果当年你退回了奥马哈安静书房，深夜电话那头汤姆声音沙哑；如果当年你留在喧嚣中心，你们穿着最贵的西装碰杯，却谁也不敢问对方一句：“你真的开心吗？”</li>
+</ul>
+<h3 style="font-size:15px;font-weight:700;color:#1f2937;margin:20px 0 10px;">3. 全篇最关键的洞察：怎么打破“手机点手指成本太低”的纸上谈兵？</h3>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">磨到第三轮时，我突然意识到一个所有文字互动游戏和性格测试最大的命门：</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><strong style="color:#111827;font-weight:700;">在手机屏幕上，点一下“烈日下翻三小时垃圾桶数瓶盖”或者“不要工资免费打工”，手指动一下 0.1 秒就完了——既不流汗，也不丢面子。人很容易不知不觉演成一个“完美的理想自己”，测出来的是“我想成为的人”，而不是“现实里我真会坚持的选择”。</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">为了制造真实的体感成本，我们硬生生加了 4 个专门防“纸上谈兵”的机制：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">中途煎熬 + 诱惑逃生按钮</strong>：选安稳的路一秒通过；但如果你选了 1936 年去加油站翻瓶盖，或 1956 年退回奥马哈熬过头两年冷清，屏幕不会直接跳到胜利，而是必须亲手点完煎熬进度——且熬到一半时，屏幕上方会不断飘过刺激焦虑的弹窗（<em style="color:#4b5563;">“发小汤姆在大都市升了主管，刚换了豪华敞篷车！”</em>），同时下方闪出一个极其诱人的按钮：<strong style="color:#111827;font-weight:700;"><code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">心里太慌了！趁现在买票回大都市</code></strong>。如果你中途忍不住点了逃生，系统不羞辱你，但会悄悄记下你手指最诚实的这一刻。</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">顶部三格筹码的“隐形割肉感”</strong>：顶部常驻<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">眼前现钱</code>、<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">体面人情</code>、<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">精力状态</code>，但<strong style="color:#111827;font-weight:700;">选项上绝不提前标数值</strong>（防功利算分），而是落子之后眼睁睁看着筹码真掉格，还原真实人生的肉疼感。</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">高张力晚宴 8 秒呼吸倒计时</strong>：第 6 幕当众被毒舌律师泼冷水，满桌安静盯着你，8 秒压迫条逼出你的第一反应。</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">彻底打乱选项规律</strong>：绝不把破局项全排在 C（防玩家第 3 幕就摸出套路），而是打散在 B、C、A、B、C、A 里。</li>
+</ul>
+<h3 style="font-size:15px;font-weight:700;color:#1f2937;margin:20px 0 10px;">4. 把故事变成一面镜子：五维性格测评 + 现实行动闭环</h3>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">走完六幕，我们没有用“猜对了几道题”来评判玩家，而是做了一套类似性格测试的 <strong style="color:#111827;font-weight:700;">《1936 人生底片报告》</strong>：</p>
+<ul style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">开局 1 秒潜意识宣言 vs 终章「嘴上以为的我 vs 手指诚实的我」</strong>：开局先选一句最像你的宣言，终章直接和你中途割肉/逃生的真实表现对照拆穿；哪怕你全程硬核通关，终章也会追问一句：“屏幕上你扛住了 5 秒，但真实的明天里，你还会点下同一个按钮吗？”</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">非满分偏见的五维人生质量打分</strong>：从<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">视野破局力</code>、<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">内心松弛度</code>、<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">时间复利感</code>、<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">关系滋养度</code>、<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">人生掌控感</code>五个维度评估——每种活法都有高光与留白，没有唯一标准答案。</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">80 岁清晨回望 → 猛然拉回今天</strong>：<em style="color:#4b5563;">“1936 年已经结束了。但你的今天，才刚刚开始。”</em></li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">可带走的「思维换挡便签」+ 默念留白</strong>：针对你偏低的维度，挑一张明天就能用在生活里的微行动（如《数一次瓶盖》《算一次暴雪时薪》《留一个查理席位》），最后安静默念现实里一件明知消耗自己却因体面没放下的事，点下<code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">我看见了</code>。</li>
+</ul>
+<div style="margin:16px 0;padding:12px 14px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:8px;color:#92400e;font-size:13px;">📷 [配图建议 2：中途煎熬诱惑弹窗截图 + 终章人生底片摘要卡与五维打分截图]</div>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<h2 style="font-size:17px;font-weight:700;color:#111827;margin:28px 0 14px;padding-left:10px;border-left:4px solid #07c160;line-height:1.4;">三、真机实测踩的坑，以及我顺手沉淀下来的长期资产</h2>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">剧本定稿后，AI 开发、补生成两张时代油画（1945 理发店 + 1956 雪夜书房）、推送校验一气呵成。但真机扫码一滑，我立刻抓出两个只有真机才看得出的实战细节：</p>
+<ol style="margin:12px 0;padding-left:20px;color:#374151;font-size:15px;line-height:1.85;">
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">手机阅读体验坑</strong>：真机往上滑时，顶部文字钻到了抖音左上角头像栏和右上角胶囊后面叠字，而且正文落在屏幕最底部滑不上去。发现后 10 分钟内立刻补了<strong style="color:#111827;font-weight:700;">顶部吸顶暗色遮罩 + 状态条压成单行 + 正文拆短段 + 底部加 160px 超大滚动留白 + 切幕自动回顶</strong>，再扫码一滑瞬间丝滑。</li>
+<li style="margin:6px 0;"><strong style="color:#111827;font-weight:700;">「普通兴趣卡」和「个人页作品」是两种形态</strong>：一开始直接提交了普通兴趣卡，才搞清楚它只走推荐流/搜索/侧边栏，不会直接挂进你抖音个人主页作品栏。如果想直接展示在自己主页，需要按官方规范升级为<strong style="color:#111827;font-weight:700;">个人页作品形态</strong>（交互按钮以卡片中轴对称居中、完整避让右侧点赞/评论/收藏/转发操作列 + 由平台制作 9:16 专属封面），目前已经完成升级并提交审核。</li>
+</ol>
+<div style="margin:16px 0;padding:12px 14px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:8px;color:#92400e;font-size:13px;">📷 [配图建议 3：个人页作品右侧防遮挡居中布局截图]</div>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">但对我来说，今晚最值钱的产出其实不只是这一张作品，而是我顺手把这一晚打磨出来的全部心法——<strong style="color:#111827;font-weight:700;">先剧本后开发、第一人称生活细节铺垫、打破纸上谈兵的四大摩擦力、撕开防御的潜台词、五维非满分性格测评与现实行动闭环</strong>——全部沉淀成了一个跨题材通用的 Skill：<strong style="color:#111827;font-weight:700;"><code style="background:#f3f4f6;color:#c2410c;padding:2px 6px;border-radius:4px;font-size:13px;font-family:Consolas,monospace;">interactive-story-designer</code></strong>。</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">以后不管我想做苏轼、乔布斯、职场真实困境还是任何历史穿越互动作品，AI 只要加载这份 Skill，起手就是这个水准，再也不会给我端出一堆“漂亮但无聊的道德选择题”。</p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;"/>
+<h2 style="font-size:17px;font-weight:700;color:#111827;margin:28px 0 14px;padding-left:10px;border-left:4px solid #07c160;line-height:1.4;">写在最后</h2>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">实测完抖音这两套官方 CLI，我最大的感受反而和代码本身关系不大：</p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;"><strong style="color:#111827;font-weight:700;">AI 已经把写代码、画油画、配乐、打包部署的门槛打到了地板价。当执行变成近乎免费的，真正稀缺的反而是你的审美、你对人性的洞察，以及“先想清楚好内容长什么样，再让 AI 动手”的定力。</strong></p>
+<p style="margin:14px 0;font-size:15px;line-height:1.85;color:#2c3e50;letter-spacing:0.3px;">等《奥马哈少年人生行》审核通过上架到我的抖音主页后，我也把入口放在评论区，欢迎你去亲自试玩一遍——看看在 1936 年的十字路口，<strong style="color:#111827;font-weight:700;">嘴上以为的你，和手指诚实的你，到底是不是同一个人。</strong></p></div>
+    </div>
+  </div>
+  <div id="toast" class="toast">已复制富文本排版！可直接去公众号后台 Ctrl+V 粘贴</div>
+  <script>
+    let current = 1;
+    function switchTab(n) {
+      current = n;
+      document.getElementById('art1').classList.toggle('active', n === 1);
+      document.getElementById('art2').classList.toggle('active', n === 2);
+      document.getElementById('btn1').classList.toggle('active', n === 1);
+      document.getElementById('btn2').classList.toggle('active', n === 2);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function copyRich() {
+      const el = document.getElementById('art' + current);
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      const t = document.getElementById('toast');
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2600);
+    }
+  </script>
+</body>
+</html>

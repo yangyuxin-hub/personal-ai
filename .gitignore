@@ -13,6 +13,7 @@ data/.backup/
 harness/rules/*.local.md
 
 # 大体积媒体、视频工程与临时构建产物
+cards/
 videopool/
 douyin_story_kit/
 data/buffett_douyin_build/
