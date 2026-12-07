@@ -26,7 +26,7 @@
 
 | 目录 | 职责定位 | 记忆/规则真源 | 同步与开源边界 |
 | :--- | :--- | :--- | :--- |
-| `D:\PersonalAI` | 个人顶层大脑、跨机通用规则 Harness、职业与长期思考 | `AGENTS.md` / `data/NOW.md` / `harness/rules/` | GitHub 私有库同步（`sync-harness.ps1`） |
+| `D:\PersonalAI` | 个人顶层大脑、跨机通用规则 Harness、职业与长期思考、工具/Skill 分享素材 | `AGENTS.md` / `data/NOW.md` / `data/AI兵器库.md` / `harness/rules/` | GitHub 私有库同步（`sync-harness.ps1`） |
 | `D:\MediaStudio` | 社媒部专属内容库（对标拆解、选题池、作品草稿、发布聚合） | `D:\MediaStudio\AGENTS.md` + `PASS_LIST.md` | 个人私有创作资产，按需私库备份 |
 | `D:\MediaStudio-App` | 轻量本地社媒看板 Web 源码（读写 `D:\MediaStudio`，接本机 CLI + Ego Lite） | 项目内 `README` / `src/lib/types.ts` | 纯代码、零私有数据，**面向后续公开开源** |
 | `D:\点云工作区` / `D:\论文写作` | 博士论文（双目线激光点云重建）、作图与焊前工程 | 仓库内文档 + T3 `论文写作` 独立入口 | `point-cloud-workspace` 私有同步 |

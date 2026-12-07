@@ -24,15 +24,18 @@
 - **状态**：`主力在用`｜记录：`2026-12-07`
 - **解决什么痛点**：普通 Edge/Chrome 被 AI 接管容易占锁打架；云端/自带无头浏览器又拿不到本机真实登录态，国内社媒后台（公众号/小红书/抖音）极易风控掉线。
 - **核心原理与用法**：
-  - 底层是定制桌面 Chromium + CDP + 本地控制服务 + 嵌入式 Node.js 运行时；
+  - 底层是定制桌面 Chromium + CDP + 本地控制服务 + 嵌入式 Node.js 运行时（Edge 只有沙箱内 V8，没有 Node.js；ego-lite 内置 Node 用来免依赖启动 AI 的浏览器操控脚本，打通本地文件与网页操作）；
+  - **三层混合操控架构**：① 主力走 `page.snapshot()` 语义快照 + DOM 元素操作（快、省 Token、准）；② 兜底走 `screenshot()` + 坐标键鼠（浏览器内 Computer Use，不抢系统鼠标）；③ 逃生舱走 `page.evaluate()` / `page.fetch()` / `page.cdp()`；
   - 支持一键导入 Edge/Chrome Profile，**独立持久保存登录态**，关掉窗口/重启电脑后登录态依然在（过期时长仅取决于各网站自身策略），不用时彻底关掉 0 内存占用，随用随开；
   - 抽象出 **TaskSpace（任务空间）** 与 **人机控制权交接**（`handOff` / `waitForControl` / 可视化 Agent 光标），遇到扫码登录或发布终审人点一下，AI 无缝接着跑；
   - 开放标准 CLI，Gemini、Codex 和本地脚本（如 `MediaStudio-App`）共用同一套登录态，**零 API Key**。
-- **真实体感 / 踩坑**：
-  - 实测开多个重网页时约占 1.2 GB 内存（与 Edge/Chrome 同量级），16 GB 内存机器用完顺手关掉即可；
-  - 原本打算自己造一套“维护多平台登录态”的轮子，实测 `ego-lite` 本地 Profile + 极轻的“过期弹窗扫码体检”就完全够用，省掉大量无效工程。
+- **真实体感 / 踩坑与架构取舍**：
+  - 实测开多个重网页时约占 1.27 GB 内存（与 Edge/Chrome 同量级），16 GB 内存机器用完顺手关掉即可；
+  - **核心认知差（对比 Google 网页原生 Agent 化 / WebMCP）**：协议供给侧需要全网开发者改造网站，面临冷启动与平台利益博弈；`ego-lite` 属于客户端适配侧，不改网页即可曲线接管 100% 存量互联网；
+  - **开源演进路线**：个人现阶段直接用 `ego-lite` 省去自造登录态轮子；面向开源的 `MediaStudio-App` 规划采用**双驱动抽象层**——默认内置 Playwright `launchPersistentContext`（借用户本机 Edge/Chrome，用完即关 0 内存、零第三方客户端依赖），可选切 `ego-lite`，并配**登录态预计过期时间显示 + 过期一键弹扫码续期**。
 - **可分享选题角度**：
-  - 《别再自己折腾 Cookie 和爬虫了：人机共用浏览器 ego-lite 原理与社媒自动化实战》
+  - 《等不及 Google 网页原生 Agent 化（WebMCP）：人机共用浏览器 ego-lite 如何曲线接管存量互联网？》
+  - 《别再自己折腾 Cookie 和爬虫了：ego-lite 三层混合操控原理与社媒自动化实战》
   - 《ego-lite vs Edge vs Playwright MCP vs 云端浏览器：AI Agent 浏览器基础设施怎么选？》
 
 ### 3. PersonalAI Harness（跨设备、跨模型唯一真源规则系统）
