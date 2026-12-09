@@ -26,6 +26,4 @@
 
 按任务阶段、用户的实际使用体感和调用成本选择模型。论文选题需要发散时优先用 Gemini Neon 提出方向，由 GPT 检索文献、审核并收敛。检索优先考虑近几年发表、期刊分区为一区且与问题直接相关的论文。
 
-**所有浏览器打开均默认使用 ego-lite（`ego-browser`）**：凡涉及打开网页、本地页面预览、查看抖音/小红书/公众号或任意后台操作，一律默认优先通过终端调用本机 `ego-browser` CLI 在 ego-lite 浏览器中打开并操作，替代 T3 内置 `preview_*`（仅在 `ego-browser` 不可用或用户明确要求内置预览时再回退）。
-
-**浏览器操作默认使用 ego-lite（`ego-browser`）**：涉及需要操作网页、填写表单、后台配置、登录态复用的浏览器任务时，优先通过终端运行 `ego-browser skill` 并使用 `ego-browser` CLI 操作本机保留登录态的 ego-lite 浏览器，替代 T3 内置 `preview_*` 浏览器（仅在 `ego-browser` 不可用或用户明确要求时再回退）。
+**浏览器操作与打开均默认使用 ego-lite（`ego-browser`）**：凡涉及打开网页、本地页面预览、查看抖音/小红书/公众号、填写表单、后台配置或登录态复用的浏览器任务，一律默认优先通过终端运行 `ego-browser skill` 并使用 `ego-browser` CLI 在本机保留登录态的 ego-lite 浏览器中操作，替代 T3 内置 `preview_*`（仅在 `ego-browser` 不可用或用户明确要求内置预览时再回退）。若输出提示 `[ego-browser:notice]` 有新版本更新，在当前浏览器任务收尾后直接自动执行 `ego-browser upgrade`（升级后按需重新运行 `ego-browser skill`），无需再询问确认。
