@@ -21,7 +21,8 @@
   - 《为什么我用 T3 Code 同时调度 Gemini 和 Codex？双机多 Agent 实战工作流》
 
 ### 2. ego-lite（`ego-browser`｜人机共用的独立 Agent 浏览器）
-- **状态**：`主力在用`｜记录：`2026-12-07`
+- **状态**：`主力在用`｜记录：`2026-12-07`｜补充来源：`2026-12-09`
+- **来源链接**：GitHub [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite)（26.8k Stars / 1.5k Forks）｜官网 [lite.ego.app](https://lite.ego.app)
 - **解决什么痛点**：普通 Edge/Chrome 被 AI 接管容易占锁打架；云端/自带无头浏览器又拿不到本机真实登录态，国内社媒后台（公众号/小红书/抖音）极易风控掉线。
 - **核心原理与用法**：
   - 底层是定制桌面 Chromium + CDP + 本地控制服务 + 嵌入式 Node.js 运行时（Edge 只有沙箱内 V8，没有 Node.js；ego-lite 内置 Node 用来免依赖启动 AI 的浏览器操控脚本，打通本地文件与网页操作）；
@@ -102,6 +103,7 @@
 ```markdown
 ### N. [名称]（一句话定位）
 - **状态**：`探索中` / `实战验证` / `主力在用`｜记录：`YYYY-MM-DD`
+- **来源链接**：GitHub 仓库 / 官网 / 原文出处（确保素材有来源）
 - **解决什么痛点**：
 - **核心用法 / 亮点**：
 - **真实体感 / 踩坑**：
