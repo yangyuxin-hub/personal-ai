@@ -75,6 +75,7 @@
 | **`interactive-story-designer`** | [SKILL.md](file:///D:/PersonalAI/harness/skills/interactive-story-designer/SKILL.md) | 互动叙事/文字游戏容易做成“纸上谈兵” | 先剧本后开发、第一人称生活细节铺垫、打破四大摩擦力、五维非满分性格测评与现实行动闭环（已实战产出《奥马哈少年人生行》） | `实战验证` |
 | **`ego-browser`** | ego-lite 官方动态注入 | AI 准确调用 `ego-lite` 浏览器不瞎猜 Playwright API | 通过 `ego-browser skill` 动态输出与当前版本完全匹配的 API 指南，避免模型幻觉 | `主力在用` |
 | **`aihot`** | [SKILL.md](file:///D:/PersonalAI/harness/skills/aihot/SKILL.md)（来源：[KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT)） | 免开浏览器、免 Key 实时查中文 AI 热点、日报与事件脉络 | 零配置轻量 Skill，直调 `aihot.news` 公开压缩接口，省 Token 且自带多信源核验边界 | `主力在用` |
+| **`baoyu-skills`** | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills)（`28.3k Stars`） | 自媒体封面图、文章配图、公众号排版与发布等高频工作流提效 | 20+ 创作 Skill 集合（公众号最小集：`cover-image` + `article-illustrator` + `post-to-wechat`），强调按需安装以控制上下文开销 | `参考借鉴` |
 | **`douyin-benchmark-finder`** | 抖音 CLI 实战沉淀 | 抖音找对标账号容易遇到重名/水号 | 双层对标筛选 + 头像指纹防重名 | `实战验证` |
 | **顶刊作图 & 论文修改 Skill** | 点云工作区（`BC-yangyuxin`） | 科研配图与学术规范润色反复返工 | 6 类质检清单 + 顶刊样例对标收敛 | `持续迭代` |
 
