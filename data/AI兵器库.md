@@ -58,6 +58,12 @@
 - **可分享选题角度**：
   - 《零 API Key！我给自己做了一个开源的本地多平台自媒体 AI 工作台》
 
+### 5. AIHOT（自动化 AI 热点聚合、日报框架与零配置 Agent Skill）
+- **状态**：`主力在用`｜记录：`2026-12-09`
+- **来源链接**：GitHub [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT)（12.0k Stars / 2.8k Forks，TypeScript）｜官网 [aihot.news](https://aihot.news)｜Agent 接入页 [aihot.news/agent](https://aihot.news/agent)
+- **解决什么痛点**：刷 AI 资讯分散耗时；常规开浏览器抓热点费 Token 且慢；同时可作为自建垂直行业热点站的开源参考架构。
+- **核心用法**：通过已安装的零配置 `aihot` Skill，免 API Key、0 浏览器开销直调公开压缩接口，0.5 秒获取最新动态、Top 10 热点、日报与关键词检索。
+
 ---
 
 ## 二、自研与常用 Skills
@@ -68,6 +74,7 @@
 | **`my-wechat-writer`** | [SKILL.md](file:///D:/PersonalAI/harness/skills/my-wechat-writer/SKILL.md) | 公众号深度长文与多平台文案风格统一 | 结合真实爆款对标拆解迭代出的写作规范，减少“AI 味” | `主力在用` |
 | **`interactive-story-designer`** | [SKILL.md](file:///D:/PersonalAI/harness/skills/interactive-story-designer/SKILL.md) | 互动叙事/文字游戏容易做成“纸上谈兵” | 先剧本后开发、第一人称生活细节铺垫、打破四大摩擦力、五维非满分性格测评与现实行动闭环（已实战产出《奥马哈少年人生行》） | `实战验证` |
 | **`ego-browser`** | ego-lite 官方动态注入 | AI 准确调用 `ego-lite` 浏览器不瞎猜 Playwright API | 通过 `ego-browser skill` 动态输出与当前版本完全匹配的 API 指南，避免模型幻觉 | `主力在用` |
+| **`aihot`** | [SKILL.md](file:///D:/PersonalAI/harness/skills/aihot/SKILL.md)（来源：[KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT)） | 免开浏览器、免 Key 实时查中文 AI 热点、日报与事件脉络 | 零配置轻量 Skill，直调 `aihot.news` 公开压缩接口，省 Token 且自带多信源核验边界 | `主力在用` |
 | **`douyin-benchmark-finder`** | 抖音 CLI 实战沉淀 | 抖音找对标账号容易遇到重名/水号 | 双层对标筛选 + 头像指纹防重名 | `实战验证` |
 | **顶刊作图 & 论文修改 Skill** | 点云工作区（`BC-yangyuxin`） | 科研配图与学术规范润色反复返工 | 6 类质检清单 + 顶刊样例对标收敛 | `持续迭代` |
 
