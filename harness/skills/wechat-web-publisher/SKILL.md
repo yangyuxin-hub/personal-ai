@@ -28,7 +28,9 @@ description: 微信公众号网页端自动化填稿与草稿交付规范（v1.0
      2. `DOM.querySelector({ nodeId, selector: 'input[type="file"][accept*="image"]' })`
      3. `DOM.setFileInputFiles({ nodeId, files: [absolutePath] })`
    - 轮询确认正文内 `<img>` 数量 `+1` 后继续下一张。
-6. **封面、原创声明与保存草稿铁证**：
+6. **封面（AI 先设计生成 → 全自动上传）、原创声明与保存草稿铁证**：
+   - **封面先设计生成**：发布前若作品目录尚无 `assets/cover.png`，AI 必须先根据文章核心矛盾与统一暖纸/深墨风格自主设计生成 `900×383` 公众号封面 `assets/cover.png`。
+   - **封面全自动上传**：悬停封面框 → 点击「从图片库选择」→ 调 `DOM.querySelectorAll('input[type="file"][accept*="image"]')` 取最后一个 modal 上传框并用 `DOM.setFileInputFiles` 注入 `assets/cover.png`（微信会自动选中刚传的封面）→ 依次点击「下一步」→「确认/完成」。
    - **原创声明**：点击底部「原创 → 未声明」，勾选协议并确认（出现顶部绿条“快捷转载已开启”即成功；若弹出赞赏窗点「取消」关闭）。
    - **保存草稿验收**：点击 `#js_submit`（「保存为草稿」），确认 URL 出现 `appmsgid=` 且按钮不再 loading。
 
