@@ -1,39 +1,36 @@
 ---
 name: wechat-web-publisher
-description: 微信公众号网页端自动化填稿与草稿交付规范（v1.0）。通过 ego-browser 复用已登录网页态，绕开校园网/动态公网 IP 的微信 API 白名单限制，完整自动填入标题、作者、摘要、带排版正文、插图、封面与原创声明，最后撤掉控制条交由作者确认发表。
+description: 多平台（公众号网页草稿 + 小红书 + 抖音）自动化填稿交付与回读验收 Skill（v2.0）。绕开动态公网 IP 的微信 API 白名单限制，统一通过 ego-browser 完成预填、插图、选封面、点话题、保存回读，最后撤掉控制条交由作者确认发布。
 ---
 
-# 微信公众号网页端自动填稿（v1.1 · 吸收 `baoyu-post-to-wechat` CDP 精华）
+# 多平台自动交付底座（wechat-web-publisher · v2.0）
 
-## 1. 适用场景与核心原则
-- 当本机无固定公网 IP（如校园 WLAN / 动态家庭宽带）导致微信开发者 API 频繁报 `40164 invalid ip not in whitelist` 时，默认走 **`ego-browser` 网页端填稿**，永不受 IP 变化影响。
-- **严禁代点最终「发表 / 群发」**：自动化只做到「全部填妥 + 保存草稿 + 撤掉控制条把页面留给作者确认」。
+## 1. 铁律（三平台通用）
+- **固定 `review_before_publish`**：自动化只做到「全部填妥 + 回读核验 + 撤掉底部控制条」，**严禁代点最终公开「发布 / 发表」**。
+- **交棒清控制条**：结束前一律调用 `await task.finish({ keep: [page.label] })`（绝不留 `handOff()` 居中黑条挡住底部「发布/发表」按钮）。
+- **优先统一入口**：优先走 `MediaStudio-App` 固定平台适配器，避免重复手写易碎临时脚本；本 Skill 作为各平台选择器与回读验收的唯一规范真源。
 
-## 2. 完整填稿步骤与防踩坑铁律
-1. **直达新版图文编辑器**：
-   - 打开 `https://mp.weixin.qq.com/`，从跳转后的 URL 中提取 `token=<数字>`；
-   - 直接跳转 `https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit_v2&action=edit&isNew=1&type=77&createType=0&token=<token>&lang=zh_CN`。
-2. **先清引导弹窗**：若页面弹出「我知道了」等新功能提示窗，第一时间点击关闭，防止遮挡编辑器。
-3. **标题、作者与摘要（必触发真实计数）**：
-   - 标题：`#title`（或 `textarea/input[placeholder*="标题"]`）；作者：`#author`（固定填 **`Echo亦可`**）；摘要：`#js_description`（或 `textarea[name="digest"]`）。
-   - **坑点规避**：摘要框仅靠原生 setter 可能不刷新 `0/120` 计数，须用 `mouse.click` 真实点击后 `Ctrl+A` → `Backspace` → `keyboard.type(...)` 写入。
-4. **正文富文本粘贴（精准定位 `.rich_media_content .ProseMirror`）**：
-   - **关键坑点**：微信新版编辑页存在 2 个 `.ProseMirror`，必须用精准选择器 **`.rich_media_content .ProseMirror`**（绝不泛选 `.ProseMirror`，防误填标题框）。
-   - 严禁把整篇包在单个外层 `<section>` 里硬塞 `innerHTML`（会导致合并成一段且 `正文字数 0`）；必须先鼠标点击 `.rich_media_content .ProseMirror`，再派发带干净块级 HTML（纯 `<p>`、`<blockquote>`、`<h3>`、`<strong>`、`<hr>`）的 `ClipboardEvent('paste')`。
-   - 粘贴后必须核验 DOM：`pCount > 5` 且页面左下角出现 `正文字数 > 0`。
-5. **正文插图全自动注入（借鉴 `baoyu-post-to-wechat` 零弹窗必杀技）**：
-   - 粘贴正文时先把本地图写成唯一占位文本（如 `[[IMG_1]]`）；
-   - 逐个选中占位符 → `Backspace` 删除 → **不点上传按钮、不等 `fileChooser`**，直接用 CDP 绕过所有弹窗静音注入：
-     1. `DOM.getDocument({ depth: -1, pierce: true })`
-     2. `DOM.querySelector({ nodeId, selector: 'input[type="file"][accept*="image"]' })`
-     3. `DOM.setFileInputFiles({ nodeId, files: [absolutePath] })`
-   - 轮询确认正文内 `<img>` 数量 `+1` 后继续下一张。
-6. **封面（AI 先设计生成 → 全自动上传）、原创声明与保存草稿铁证**：
-   - **封面先设计生成**：发布前若作品目录尚无 `assets/cover.png`，AI 必须先根据文章核心矛盾与统一暖纸/深墨风格自主设计生成 `900×383` 公众号封面 `assets/cover.png`。
-   - **封面全自动上传**：悬停封面框 → 点击「从图片库选择」→ 调 `DOM.querySelectorAll('input[type="file"][accept*="image"]')` 取最后一个 modal 上传框并用 `DOM.setFileInputFiles` 注入 `assets/cover.png`（微信会自动选中刚传的封面）→ 依次点击「下一步」→「确认/完成」。
-   - **原创声明**：点击底部「原创 → 未声明」，勾选协议并确认（出现顶部绿条“快捷转载已开启”即成功；若弹出赞赏窗点「取消」关闭）。
-   - **保存草稿验收**：点击 `#js_submit`（「保存为草稿」），确认 URL 出现 `appmsgid=` 且按钮不再 loading。
+## 2. 微信公众号（`ego-browser` 网页草稿主路径）
+校园网/家庭宽带无固定公网 IP 时，直接走网页登录态，彻底绕开微信 API `40164` 白名单报错：
+1. **直达新版编辑器**：打开 `https://mp.weixin.qq.com/` 提取 `token=<数字>`，直跳 `appmsg_edit_v2` 新建页；遇「我知道了」引导弹窗立即关闭。
+2. **标题、作者与摘要（必触发真实计数）**：
+   - **可见标题框**：新版编辑器存在 2 个 `.ProseMirror`，第 1 个带「请在这里输入标题」的才是可见标题框（勿只填隐藏 `#title`），须鼠标点击后真实键盘输入；
+   - **作者**：固定填 **`Echo亦可`**；
+   - **摘要**：`#js_description` 须鼠标点击后 `Ctrl+A` → `Backspace` → `keyboard.type` 写入，确保右下角计数从 `0/120` 真实刷新。
+3. **正文富文本粘贴**：精准点击 **`.rich_media_content .ProseMirror`**，派发无外层 `<section>` 的干净块级 HTML（纯 `<p>`/`<blockquote>`/`<h3>`/`<strong>`/`<hr>`）`ClipboardEvent('paste')`，核验左下角 `正文字数 > 0`。
+4. **正文插图零弹窗注入（借鉴 `baoyu-post-to-wechat`）**：
+   - 正文内预埋占位符 → 逐个选中并 `Backspace` 删除 → 直接 CDP `DOM.getDocument({ depth: -1, pierce: true })` → `DOM.querySelector('input[type="file"][accept*="image"]')` → `DOM.setFileInputFiles([absPath])`，轮询正文 `<img>` 数量 `+1` 且占位符清零。
+5. **封面（`900×383` · `2.35:1`）与原创声明**：
+   - 封面通过「拖拽或选择封面 → 从图片库选择」定位弹窗内 `input[type="file"]` 上传 `assets/cover.png`，选中该图并仅在当前可见「选择图片 / 裁剪封面」弹窗内点主按钮完成确认；
+   - 点「原创 → 未声明」勾选协议确认，核验出现「文字原创 · 作者: Echo亦可」；若弹出赞赏窗点「取消」关闭。
+6. **保存草稿与重开回读**：点击 `#js_submit`（「保存为草稿」），确认 URL 出现非空 `appmsgid=` 且不再 loading，截屏核验标题、正文图、封面与原创状态后 `finish({ keep: [page.label] })`。
 
-## 3. 截屏核验与优雅交棒
-- 填完后必须截屏并用 `read_file` 目检：标题、作者、摘要字数、正文字数、封面与原创状态全部可见无错。
-- **交棒铁律**：结尾一律调用 `await task.finish({ keep: [page.label] })`（**绝不用 `handOff()`**），彻底撤掉 ego-lite 底部居中黑色控制条，确保「保存为草稿 / 预览 / 发表」按钮 100% 露出不遮挡。
+## 3. 小红书（图文发布）
+- 上传唯一目录 `assets/xhs/*.png`（按编号有序，与 `MediaStudio-App` 预览一致）；
+- 精准接管 `target=image` 发布页（防误命中休眠首页 tab）；
+- 填入 ≤20 字爆款且贴切短标题 + 150–200 字口语描述（清理开头可能残留的 `#`）；
+- **话题铁律**：**严禁粘贴纯文本死 `#`**，必须点击输入框下方系统推荐标签（或 `#关键词` 选下拉项），核验节点变为蓝色有效话题（`a.tiptap-topic[data-topic]`），精选 3–5 个；开启「原创声明」。
+
+## 4. 抖音（文章 / 图文发布）
+- **发「抖音文章」（深度长文优先，蹭新功能流量）**：标题 ≤30 字符（去多余空格防截断）、摘要 ≤30 字符，正文粘贴入主 `.tiptap.ProseMirror`，补传头图 `assets/cover.png` 与 2 张内文图；
+- **发「抖音图文」**：直接复用 `assets/xhs/*.png`（`1080×1800` 符合官方 1:2 以内比例要求），配短标题、互动描述与低音量轻音乐。
