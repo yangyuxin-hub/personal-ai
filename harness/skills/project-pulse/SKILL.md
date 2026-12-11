@@ -13,7 +13,12 @@ description: 双机 T3 Code 并行项目总览与会话整理 Skill。支持两�
 
 ## 1. 自动采集（两模式共用）
 1. 调用 `t3_environment_links` 获取当前在线的已链接机器（如 `BC-yangyuxin`），并用 `t3_environment_read` 确认本机显示名称。
-2. 调用 `t3_thread_list(allProjects: true, includeSubagents: false, settled: false, limit: 50)` 分别拉取**本机**与**所有在线已链接机器**的活跃会话（获取标题、`link`、`updatedAt`、`pinned`、`projectId`、`status`；统计业务会话时排除本定时任务会话本身）。
+2. 拉取**本机**与**所有在线已链接机器**的活跃会话（获取标题、`link`、`updatedAt`、`pinned`、`projectId`、`status`；统计业务会话时排除本定时任务会话本身）：
+   - **本机**：直接调用 `t3_thread_list(allProjects: true, includeSubagents: false, settled: false, limit: 50)`。
+   - **在线已链接远端机器（带 `environmentId`）**：**禁止在 Antigravity / Gemini 通道直接通过 `call_mcp_tool` 调 `t3_thread_list(environmentId: ...)`**（该调用会触发 `HTTP 400 INVALID_ARGUMENT`）；一律改为通过终端运行辅助脚本拉取：
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File D:\PersonalAI\harness\skills\project-pulse\fetch-remote-threads.ps1 -EnvironmentId <environmentId>
+     ```
 3. （模式 A 必做，模式 B 按需）检查本地核心工作区近期状态：
    - `D:\PersonalAI\data\NOW.md`
    - `D:\MediaStudio\02_作品\*\publish.json`
